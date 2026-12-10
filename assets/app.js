@@ -27,8 +27,14 @@ function applyLanguage(hi){
 }
 function openWhatsApp(message){
  const url='https://wa.me/'+WA+'?text='+encodeURIComponent(message);
- const win=window.open(url,'_blank','noopener,noreferrer');
- if(!win) window.location.assign(url);
+ // Keep the AURA page open in its original tab; never replace it with WhatsApp.
+ const link=document.createElement('a');
+ link.href=url;link.target='_blank';link.rel='noopener noreferrer';
+ link.style.display='none';document.body.appendChild(link);link.click();link.remove();
+ const note=document.getElementById('contactStatus')||document.getElementById('bookingStatus');
+ if(note){
+  note.textContent='WhatsApp is opening in a separate tab/app. After sending your message, return to this browser tab to continue on the AURA website.';
+ }
 }
 document.addEventListener('DOMContentLoaded',()=>{
  document.querySelectorAll('[data-year]').forEach(e=>e.textContent=new Date().getFullYear());
